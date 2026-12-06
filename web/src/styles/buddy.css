@@ -1,0 +1,58 @@
+/*
+ * Learning Partner 的视觉系统："贴纸 + 黑板"。
+ * 满版蛋黄色底、3px 墨线、硬投影、霞鹜文楷粗体大字。三个角色各有固定颜色：小问橙、阿博蓝、我是墨黑。
+ * .bd-* 类只作用在新版页面；费曼练习那几页通过 base.css 里同值的旧变量跟着统一。
+ */
+:root {
+  --bd-sun: #ffd84a; --bd-sun-2: #ffe891; --bd-paper: #fffaf0; --bd-ink: #1d1a2b; --bd-ink-2: #4b4760; --bd-ink-3: #8b879c;
+  --bd-xw: #ff7a30; --bd-xw-soft: #ffe2cf; --bd-abo: #3d6bff; --bd-abo-soft: #dbe4ff;
+  --bd-chalk: #2c4a3b; --bd-chalk-2: #3d6150; --bd-red: #f2463a; --bd-mint: #1fb878; --bd-mint-soft: #d4f4e4;
+  --bd-line: 3px solid var(--bd-ink); --bd-line-thin: 2px solid var(--bd-ink);
+  --bd-shadow: 6px 6px 0 var(--bd-ink); --bd-shadow-sm: 3px 3px 0 var(--bd-ink);
+  --bd-r: 18px; --bd-r-sm: 12px;
+  --bd-display: "LXGW WenKai", "KaiTi", "STKaiti", serif;
+  --bd-ease: cubic-bezier(0.2, 0, 0, 1); --bd-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.bd { background: var(--bd-sun); color: var(--bd-ink); min-height: 100vh; }
+.bd ::selection { background: var(--bd-ink); color: var(--bd-sun); }
+.bd :focus-visible { outline: 3px solid var(--bd-abo); outline-offset: 3px; }
+
+.bd-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.45em; cursor: pointer; user-select: none; white-space: nowrap;
+  font: 700 1rem/1.2 var(--font); padding: 0.7em 1.3em; border: var(--bd-line); border-radius: 999px; background: var(--bd-paper); color: var(--bd-ink);
+  box-shadow: var(--bd-shadow-sm); transition: transform 0.12s var(--bd-ease), box-shadow 0.12s var(--bd-ease), background 0.15s;
+  text-decoration: none;
+}
+.bd-btn:hover { transform: translate(-2px, -2px); box-shadow: 5px 5px 0 var(--bd-ink); }
+.bd-btn:active { transform: translate(2px, 2px); box-shadow: 0 0 0 var(--bd-ink); transition-duration: 0.05s; }
+.bd-btn:disabled { opacity: 0.45; cursor: not-allowed; transform: none; box-shadow: var(--bd-shadow-sm); }
+.bd-btn.ink { background: var(--bd-ink); color: var(--bd-sun); }
+.bd-btn.xw { background: var(--bd-xw); color: #fff; }
+.bd-btn.abo { background: var(--bd-abo); color: #fff; }
+.bd-btn.big { font-size: 1.2rem; padding: 0.8em 1.6em; }
+.bd-btn.sq { border-radius: var(--bd-r-sm); }
+.bd-btn.icon { padding: 0.55em; border-radius: 50%; }
+
+.bd-card { background: var(--bd-paper); border: var(--bd-line); border-radius: var(--bd-r); box-shadow: var(--bd-shadow); }
+.bd-sticker {
+  display: inline-flex; align-items: center; gap: 0.3em; font: 700 0.8rem/1 var(--font); padding: 0.4em 0.75em; border: var(--bd-line-thin);
+  border-radius: 999px; background: var(--bd-paper); box-shadow: 2px 2px 0 var(--bd-ink); transform: rotate(-3deg);
+}
+.bd-display { font-family: var(--bd-display); font-weight: 700; letter-spacing: 0.01em; line-height: 1.08; }
+.bd-field {
+  width: 100%; padding: 0.75em 1em; border: var(--bd-line); border-radius: var(--bd-r-sm); background: #fff; font: inherit; color: var(--bd-ink);
+  outline: none; transition: box-shadow 0.15s;
+}
+.bd-field:focus { box-shadow: 4px 4px 0 var(--bd-abo); }
+.bd-meter { display: inline-block; height: 14px; border: var(--bd-line-thin); border-radius: 999px; background: #fff; overflow: hidden; }
+.bd-meter > i { display: block; height: 100%; background: var(--bd-mint); border-right: var(--bd-line-thin); transition: width 0.6s var(--bd-ease); }
+.bd-meter > i[style*="width: 0%"] { border-right: 0; }
+
+@keyframes bd-pop { 0% { transform: scale(0.4) rotate(-12deg); opacity: 0; } 60% { transform: scale(1.08) rotate(4deg); opacity: 1; } 100% { transform: scale(1) rotate(-4deg); } }
+@keyframes bd-in { from { transform: translateY(14px) scale(0.96); opacity: 0; } }
+@keyframes bd-wobble { 0%, 100% { transform: rotate(-2deg); } 50% { transform: rotate(2deg); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .bd-btn, .bd-btn:hover, .bd-btn:active { transform: none; }
+}
